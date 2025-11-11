@@ -4,6 +4,23 @@ import pandas as pd
 import argparse
 import requests
 
+st.sidebar.header("Live-Scraping starten")
+
+api_url = st.sidebar.text_input("API-Endpoint (Render.com)", 
+    value="https://geomap-scraper-api.onrender.com/scrape")
+
+if st.sidebar.button("🔄 Jetzt scrapen"):
+    with st.spinner("Scraping läuft... bitte warten (ca. 1–2 Minuten)"):
+        res = requests.post(api_url, json={
+            "url": "https://geomap.immo/objekte?postcodeAreas=46414&objectSubtypes=Einfamilienhaus,Grundstück&offerTypes=Kauf",
+            "pages": 5
+        })
+        if res.status_code == 200:
+            st.success(f"Scraping abgeschlossen ({res.json().get('lines')} Zeilen).")
+            st.json(res.json())
+        else:
+            st.error(f"Fehler: {res.status_code}")
+
 st.set_page_config(page_title="GeoMap Inserate", layout="wide")
 
 @st.cache_data
