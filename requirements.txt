@@ -1,0 +1,9 @@
+
+requests>=2.31
+python-dateutil>=2.8.2
+pandas>=2.2
+streamlit>=1.39
+Pillow>=10.0
+selenium>=4.24
+webdriver-manager>=4.0
+lxml>=5.3
