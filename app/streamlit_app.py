@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import argparse
+import requests
 
 st.set_page_config(page_title="GeoMap Inserate", layout="wide")
 
